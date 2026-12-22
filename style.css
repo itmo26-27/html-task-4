@@ -2,10 +2,22 @@
 body { margin: 0; padding: 24px 16px; color: #312b26; background: #f5f0e3; font: 16px/1.5 system-ui,sans-serif }
 main { max-width: 540px; margin: auto }
 h1 { margin: 0; font: bold 3rem/1.2 Georgia,serif }
-#board { display: grid; grid-template-columns: repeat(8,1fr); grid-template-rows: repeat(8,1fr); aspect-ratio: 1; border: 4px solid #413930 }
-.cell { display: grid; place-items: center; padding: 0; border: 0; background: #ebe1c8 }
+#board { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); grid-template-rows: repeat(8,minmax(0,1fr)); aspect-ratio: 1; border: 4px solid #413930 }
+.cell { position: relative; display: grid; place-items: center; padding: 0; border: 0; background: #ebe1c8 }
 .cell.dark { background: #7f8869 }
 .cell:focus-visible { outline: 3px solid #ffca59; outline-offset: -3px }
 .piece { width: 76%; aspect-ratio: 1; border-radius: 50%; border: 3px double #746650; box-shadow: 0 2px 2px #29241d55 }
 .piece.white { background: #fff6d9 }
 .piece.black { background: #332f2a }
+.piece { transition: transform .3s ease }
+.piece.selected { box-shadow: 0 0 0 4px #ffca59, 0 2px 2px #29241d55 }
+.cell.available { box-shadow: inset 0 0 0 4px #ffca59 }
+.piece.captured { position: absolute; top: 12%; left: 12%; animation: capture .5s ease forwards }
+@keyframes capture {
+  from { opacity: 1; scale: 1 }
+  to { opacity: 0; scale: .2 }
+}
+.winner { margin-top: 16px; padding: 12px 16px; border: 3px double #746650; background: #fff6d9; font: bold 1.5rem/1.3 Georgia,serif; text-align: center; animation: appear .4s ease }
+@keyframes appear {
+  from { opacity: 0; translate: 0 -8px }
+}
