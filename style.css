@@ -9,3 +9,20 @@ h1 { margin: 0; font: bold 3rem/1.2 Georgia,serif }
 .piece { width: 76%; aspect-ratio: 1; border-radius: 50%; border: 3px double #746650; box-shadow: 0 2px 2px #29241d55 }
 .piece.white { background: #fff6d9 }
 .piece.black { background: #332f2a }
+.selected { box-shadow: inset 0 0 0 4px #ffca59 }
+#board { container-type: inline-size }
+.moving {
+  --step: 12.5cqw;
+  transform: translate(var(--x), var(--y));
+  transition: transform 250ms;
+  z-index: 2;
+}
+.jump { --step: 25cqw }
+.right { --x: var(--step) }
+.left { --x: calc(-1 * var(--step)) }
+.down { --y: var(--step) }
+.up { --y: calc(-1 * var(--step)) }
+.piece.captured { animation: disappear 300ms }
+@keyframes disappear {
+  to { opacity: 0; transform: scale(0) }
+}
